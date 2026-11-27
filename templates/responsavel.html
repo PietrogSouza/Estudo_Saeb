@@ -25,26 +25,31 @@
             <th>BOTÕES</th>
         </tr>
         
+        
+        {% for responsavel in responsaveis %}
         <tr>
-            <form action="/alterar" method="post">
+            <form action="/alterar_responsavel" method="post">
                 <td>
-                    <input type="text" value="1">
+                    <input type="text" name="idresponsavel" value="{{ responsavel.get("idresponsavel") }}">
                 </td>
 
                 <td>
-                    <input type="text" value="111.111.111-11">
+                    <input type="text" name="cpf" value="{{ responsavel.get("cpf") }}">
                 </td>
 
                 <td>
-                    <input type="text" value="Pietro">
+                    <input type="text" name="nome" value="{{ responsavel.get("nome") }}">
                 </td>
 
                 <td>
-                    <a href="/excluir">EXCLUIR</a>
+                    <a href="/excluir_responsavel/{{ responsavel.get("idresponsavel") }}">EXCLUIR</a>
                     <button type="submit">ALTERAR</button>
                 </td>
-
-
+            </form>
         </tr>
+        {% endfor %}
+
+
+        
 </body>
 </html>

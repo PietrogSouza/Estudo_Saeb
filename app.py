@@ -13,7 +13,7 @@ def principal():
     return render_template("main.html")
 
 
-@app.route("/login", methods=["GET, POST"])
+@app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "GET":
         return render_template("login.html")
@@ -44,6 +44,56 @@ def logout():
     session.clear()
     return redirect("/login")
 
+@app.route("/responsavel", methods=["GET", "POST"])
+def responsavel():
+    if request.method == "GET":
+        conexao, cursor = conectar()
+        cursor.execute("""
+                            SELECT idresponsavel, nome, cpf FROM responsavel
+                        
+                    """)
+        responsaveis = cursor.fetchall()
+        conexao.close()
+        return render_template("responsavel.html", responsaveis = responsaveis)
 
+    if request.method == "POST":
+        nome = request.form.get("nome")
+        cpf = request.form.get("cpf")
+
+        conexao, cursor = conectar()
+        cursor.execute("""
+                        INSERT INTO responsavel (nome, cpf)
+                        VALUES (%s, %s);
+                    """, [nome, cpf])
+        conexao.commit()
+        conexao.close()
+        return redirect("/responsavel")
+
+@app.route("/excluir_responsavel/<idresponsavel>", methods=["POST"])
+def excluir_responsavel(idresponsavel):
+    conexao, cursor = conectar()
+    cursor.execute("""
+                    DELETE FROM responsavel
+                    WHERE idresponsavel = %s
+                """, [idresponsavel])
+    conexao.commit()
+    conexao.close()
+    return redirect("/responsavel")
+
+@app.route("/alterar_responsavel", methods=["POST"])
+def alterar_responsavel():
+    idresponsavel = request.form.get("idresponsavel")
+    nome = request.form.get("nome")
+    cpf = request.form.get("cpf")
+
+    conexao, cursor = conectar()
+    cursor.execute("""
+                    UPDATE responsavel
+                    SET nome = %s, cpf = %s
+                    WHERE idresponsavel = %s
+                """, [nome, cpf, idresponsavel])
+    conexao.commit()
+    conexao.close()
+    return redirect("/responsavel")
 
 app.run(debug=True)

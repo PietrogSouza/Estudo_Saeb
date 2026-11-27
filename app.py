@@ -47,6 +47,17 @@ def logout():
 @app.route("/responsavel", methods=["GET", "POST"])
 def responsavel():
     if request.method == "GET":
+        busca = request.args.get("busca")
+        if busca:
+            conexao, cursor = conectar()
+            cursor.execute("""
+                                SELECT idresponsavel, nome, cpf FROM responsavel
+                                WHERE nome LIKE %s
+                            """, [f"%{busca}%"])
+            responsaveis = cursor.fetchall()
+            conexao.close()
+            return render_template("responsavel.html", responsaveis=responsaveis)
+        
         conexao, cursor = conectar()
         cursor.execute("""
                             SELECT idresponsavel, nome, cpf FROM responsavel
@@ -95,5 +106,30 @@ def alterar_responsavel():
     conexao.commit()
     conexao.close()
     return redirect("/responsavel")
+
+@app.route("/aluno", methods=["GET", "POST"])
+def aluno():
+    if request.method == "GET":
+        conexao, cursor = conectar()
+        cursor.execute("""
+                            SELECT idresponsavel, nome, cpf FROM responsavel
+                        
+                    """)
+        responsaveis = cursor.fetchall()
+        conexao.close()
+        return render_template("aluno.html", responsaveis = responsaveis)
+
+    if request.method == "POST":
+        nome = request.form.get("nome")
+        idresponsavel = request.form.get("idresponsavel")
+
+        conexao, cursor = conectar()
+        cursor.execute("""
+                        INSERT INTO aluno (nome, idresponsavel)
+                        VALUES (%s, %s);
+                    """, [nome, idresponsavel])
+        conexao.commit()
+        conexao.close()
+        return redirect("/aluno")
 
 app.run(debug=True)

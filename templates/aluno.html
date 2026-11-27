@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>CADASTRO DE ALUNO</h1>
+    <form action="/aluno" method="post">
+        <p>NOME</p>
+        <input type="text" name="nome">
+        
+        <select name="idresponsavel">
+            <option value="">Selecione um responsável</option>
+            {% for responsavel in responsaveis %}
+            <option value="{{ responsavel.get("idresponsavel") }}">{{ responsavel.get("nome") }}</option>
+            {% endfor %}
+        </select>
+        <br>
+        <button type="submit">CADASTRAR</button>
+    </form>
+
+    <h1>BUSCAR ALUNO</h1>
+    <form action="/aluno" method="get">
+        <p>Buscar por nome:</p>
+        <input type="text" name="busca">
+        <button type="submit">BUSCAR</button>
+    </form>
+
+    <h1>ALUNOS CADASTRADOS</h1>
+    <table>
+        <tr>
+            <th>ID ALUNO</th>
+            <th>CPF</th>
+            <th>NOME</th>
+            <th>BOTÕES</th>
+        </tr>
+        
+</body>
+</html>
